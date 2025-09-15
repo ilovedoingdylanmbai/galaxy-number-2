@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dylan's Galaxy Links</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      overflow-x: hidden;
+      background: black;
+      color: white;
+    }
+
+    /* Stars background */
+    .stars {
+      width: 100%;
+      height: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: url('https://www.transparenttextures.com/patterns/stardust.png');
+      animation: moveStars 200s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveStars {
+      from {background-position: 0 0;}
+      to {background-position: -10000px 5000px;}
+    }
+
+    /* Intro screen */
+    .intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #000010, #000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 20;
+      overflow: hidden;
+      animation: fadeOut 5s ease forwards;
+      animation-delay: 5s;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Star warp effect */
+    .warp {
+      position: absolute;
+      width: 300%;
+      height: 300%;
+      background: radial-gradient(circle, rgba(255,255,255,0.5) 1px, transparent 1px);
+      background-size: 3px 3px;
+      animation: warp 5s linear forwards;
+    }
+
+    @keyframes warp {
+      from { transform: scale(1); opacity: 1; }
+      to { transform: scale(0); opacity: 0; }
+    }
+
+    /* Intro text */
+    .intro h1 {
+      font-size: 3rem;
+      color: #0ff;
+      text-shadow: 0 0 20px #0ff, 0 0 40px #09f, 0 0 80px #0ff;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: .15em solid #0ff;
+      animation: typing 3s steps(25, end), blink .7s infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blink {
+      from, to { border-color: transparent }
+      50% { border-color: #0ff }
+    }
+
+    /* Main content */
+    .container {
+      text-align: center;
+      padding: 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-shadow: 0 0 20px #0ff, 0 0 40px #09f;
+    }
+
+    p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+      margin-bottom: 30px;
+    }
+
+    /* Buttons */
+    .link-btn {
+      display: block;
+      margin: 15px auto;
+      padding: 15px 30px;
+      background: rgba(0, 0, 50, 0.7);
+      border: 2px solid #0ff;
+      border-radius: 10px;
+      color: white;
+      text-decoration: none;
+      font-size: 1.2rem;
+      box-shadow: 0 0 20px #0ff;
+      transition: all 0.3s ease;
+      width: fit-content;
+    }
+
+    .link-btn:hover {
+      background: rgba(0, 0, 100, 0.9);
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #0ff;
+    }
+
+    /* Music control button */
+    .music-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: rgba(0,0,50,0.8);
+      border: 2px solid #0ff;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(0,0,100,0.9);
+      transform: scale(1.1);
+      box-shadow: 0 0 20px #0ff;
+    }
+
+    footer {
+      margin-top: 50px;
+      opacity: 0.7;
+      font-size: 0.9rem;
+    }
+
+    /* Floating heart button */
+    .heart-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 3rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 30;
+      text-shadow: 0 0 10px white;
+    }
+
+    .heart-btn.active {
+      color: #ff4d6d;
+      transform: scale(1.3);
+      text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff4d6d;
+    }
+
+    /* Shooting stars */
+    .shooting-star {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 100px;
+      background: linear-gradient(45deg, white, transparent);
+      opacity: 0;
+      transform: rotate(45deg);
+      z-index: 15;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Stars background -->
+  <div class="stars"></div>
+
+  <!-- Cool Galaxy Intro -->
+  <div class="intro">
+    <div class="warp"></div>
+    <h1>🌌 Welcome to Dylan’s Galaxy 🌌</h1>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>Welcome to Space</h1>
+    <p>Relax, explore, and enjoy my links across the galaxy...</p>
+
+    <!-- Buttons -->
+    <a href="https://www.tiktok.com/@lyrictrades" target="_blank" class="link-btn">TikTok: LyricTrades</a>
+    <a href="https://www.tiktok.com/@dydertt" target="_blank" class="link-btn">TikTok: Dydertt</a>
+    <a href="https://cash.app/$dylanmbai12" target="_blank" class="link-btn">CashApp: $dylanmbai12</a>
+    <a href="https://www.roblox.com/share?code=5203894c19acbb4ab28ec9de4e71a806&type=Server" target="_blank" class="link-btn">Roblox Group</a>
+
+    <!-- Music Control -->
+    <button class="music-btn" id="musicBtn">Pause Music</button>
+
+    <footer>
+      <p>Made with love ✨ Dylan’s Galaxy</p>
+    </footer>
+  </div>
+
+  <!-- Floating Heart -->
+  <div class="heart-btn" id="heartBtn">❤️</div>
+
+  <!-- Shooting star -->
+  <div class="shooting-star" id="shootingStar"></div>
+
+  <!-- Background music -->
+  <audio autoplay loop id="bg-music">
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_33bb2d7b2b.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Music toggle
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("musicBtn");
+
+    musicBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        musicBtn.textContent = "Pause Music";
+      } else {
+        music.pause();
+        musicBtn.textContent = "Play Music";
+      }
+    });
+
+    // Heart button animation & redirect
+    const heart = document.getElementById("heartBtn");
+    heart.addEventListener("click", () => {
+      heart.classList.add("active");
+      setTimeout(() => heart.classList.remove("active"), 500);
+      // Redirect to Roblox support link
+      window.location.href = "https://www.roblox.com/share?code=5203894c19acbb4ab28ec9de4e71a806&type=Server";
+    });
+
+    // Shooting star effect
+    const star = document.getElementById("shootingStar");
+
+    function shootStar() {
+      const startX = Math.random() * window.innerWidth;
+      const startY = Math.random() * window.innerHeight / 2;
+      const endX = startX + (Math.random() * 500 + 300);
+      const endY = startY + (Math.random() * 200 + 100);
+
+      star.style.top = startY + "px";
+      star.style.left = startX + "px";
+      star.style.width = "2px";
+      star.style.height = "100px";
+      star.style.opacity = 1;
+
+      star.animate([
+        { transform: `translate(0,0) rotate(45deg)`, opacity: 1 },
+        { transform: `translate(${endX - startX}px, ${endY - startY}px) rotate(45deg)`, opacity: 0 }
+      ], {
+        duration: 1000,
+        easing: 'ease-out'
+      });
+
+      setTimeout(() => star.style.opacity = 0, 1000);
+    }
+
+    // Randomly shoot stars every 2-5 seconds
+    setInterval(() => {
+      if (Math.random() < 0.5) shootStar();
+    }, 2000);
+  </script>
+
+</body>
+</html>
